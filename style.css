@@ -1,0 +1,141 @@
+﻿
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #2C3E50;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  color: #ECF0F1;
+}
+
+.container {
+  background: #ECF0F1;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 900px;
+  margin: 0 auto;
+  color: #2C3E50;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 20px; text-align: center; }
+h2, h3 { margin: 15px 0; }
+
+nav {
+  background: #2C3E50;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+nav a {
+  background: #ECF0F1;
+  color: #2C3E50;
+  padding: 10px 20px;
+  margin: 5px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+}
+
+nav a:hover { background: #BDC3C7; }
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 15px;
+  padding: 20px;
+  background: #BDC3C7;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.card {
+  width: 100px;
+  height: 120px;
+  background: #2C3E50;
+  border: 3px solid #34495E;
+  border-radius: 10px;
+  font-size: 2.5rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.card:hover:not(:disabled) { border-color: #ECF0F1; }
+
+.card-front, .card-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 2.5rem;
+}
+
+.card-front { color: #ECF0F1; font-weight: bold; }
+.card-back { display: none; }
+
+.card.revealed { background: #ECF0F1; }
+.card.revealed .card-front { display: none; }
+.card.revealed .card-back { display: flex; }
+
+.card.matched {
+  background: #95A5A6;
+  border-color: #7F8C8D;
+  cursor: default;
+}
+
+.card.matched .card-back { display: flex; }
+
+button {
+  background: #2C3E50;
+  color: #ECF0F1;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:hover { background: #34495E; }
+button:disabled { background: #95A5A6; cursor: not-allowed; }
+
+input, select, textarea {
+  padding: 10px;
+  border: 2px solid #2C3E50;
+  border-radius: 5px;
+  margin: 10px 0;
+  width: 100%;
+  font-size: 16px;
+}
+
+label { display: block; margin: 10px 0 5px; font-weight: bold; }
+
+.info {
+  background: #BDC3C7;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 20px 0;
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  font-weight: bold;
+}
+
+.leaderboard, .profile, .board {
+  background: #BDC3C7;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+@media (max-width: 768px) {
+  .container { padding: 15px; }
+  h1 { font-size: 2rem; }
+  .game-board { grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 10px; }
+  .card { width: 80px; height: 100px; }
+  .info { flex-direction: column; gap: 10px; }
+}
